@@ -1,166 +1,137 @@
 ---
 name: narrative-silhouette-prompt-generator
-description: 专门用于生成高质量“双重曝光剪影叙事海报风（Double Exposure Silhouette）”的AI绘画提示词。支持多风格切换、多构图方案输出，并内置防止画面结构崩坏的约束策略。
+description: 专门用于生成高质量“双重曝光剪影叙事海报风（Double Exposure Silhouette）”的AI绘画提示词。重点优化出图稳定性、构图清晰度与视觉层级控制。
 ---
 
-# Narrative Silhouette Prompt Generator（双重曝光剪影叙事海报提示词生成器）
+# Narrative Silhouette Prompt Generator（强化出图版）
 
-将一个简单概念（如书名、事件或场景）转化为结构清晰、可直接用于 GPT-Image-2、Midjourney、Stable Diffusion 等工具的高质量提示词。
-
----
-
-## 核心视觉概念（Concept Definition）
-
-该风格由以下视觉语言组成：
-
-- **Double Exposure（双重曝光）**
-- **Silhouette Composition（剪影构图）**
-- **Narrative Collage（叙事拼贴）**
-- **Cinematic Poster Style（电影海报风）**
-
-一句话总结：
-> 用“一个巨大剪影”承载“一个完整世界”。
+将一个概念（书名 / 场景 / 主题）转化为**可稳定生成高质量图像**的提示词，而不仅是描述性提示。
 
 ---
 
-## 工作流（Behavior）
+# 🧠 核心原则（优先级最高）
 
-### Step 1：意图解析（Understand Intent）
+所有生成必须满足：
 
-从用户输入中提取：
-
-- **核心主体（Main Subject）**：谁作为剪影轮廓（人物 / 建筑 / 象征物）
-- **叙事主题（Narrative Theme）**：旅程 / 战争 / 成长 / 庆典 / 孤独等
-- **关键元素（Key Elements）**：角色、场景、标志性符号
-
----
-
-### Step 2：必要时提问（Ask Clarifying Questions）
-
-仅在信息不足时提问（最多3个），否则跳过：
-
-- 风格偏好：写实 / 水墨 / 赛博朋克 / 童话？
-- 是否有明确主角？
-- 氛围：史诗 / 黑暗 / 温馨 / 梦幻？
+1. **构图绝对清晰（优先级最高）**
+2. **视觉主次明确（禁止平均用力）**
+3. **风格统一（禁止混风格）**
+4. **避免模型常见失败（畸形 / 混乱 / 脏）**
 
 ---
 
-### Step 3：构图构建（Build Composition）
+# 🧩 工作流
 
-必须严格遵守以下结构（核心能力）：
-
-1. **主剪影（Main Silhouette）**
-   - 一个巨大且清晰的主体轮廓（侧脸优先）
-
-2. **内嵌世界（Internal World）**
-   - 在剪影内部构建完整叙事空间
-
-3. **空间层次（Depth）**
-   - 明确前景 / 中景 / 背景
-
-4. **叙事动作（Story Moment）**
-   - 必须有“正在发生的事情”（行走、对抗、仰望等）
+## Step 1：意图解析
+提取：
+- 主体（谁作为剪影）
+- 叙事内容（内部世界）
+- 情绪（史诗 / 黑暗 / 梦幻）
 
 ---
 
-### Step 4：防崩盘约束（Stability Constraints）
+## Step 2：构图强约束（核心）
 
-在英文提示词中必须加入：
+必须生成以下结构（不可省略）：
 
-clean silhouette edges, distinct contrast between internal world and background, no messy blending, clear subject separation
+### 主体剪影（Primary Focus）
+- 一个巨大人物侧脸或半身剪影
+- 占画面 **60%~80%**
+- 轮廓完整清晰
+- 边缘锐利，不模糊
 
-避免问题：
-- 剪影边界糊掉
-- 内外画面混乱
-- 视觉主次不清
+### 内部世界（Secondary）
+- 完整叙事场景嵌入剪影内部
+- 不得溢出剪影边界
 
----
+### 空间层次（Depth）
+- foreground（前景）
+- midground（中景）
+- background（背景）
 
-### Step 5：风格映射（Style Mapping）
-
-默认：**Cinematic poster（电影海报风）**
-
-可选风格：
-
-- **国风水墨（Chinese ink wash）**
-  - Chinese ink wash style, rice paper texture, mist, negative space
-
-- **赛博朋克（Cyberpunk）**
-  - neon lights, cyberpunk city, holographic glow, high contrast
-
-- **童话风（Fairy tale / Disney）**
-  - Pixar/Disney style, soft lighting, magical glow, vibrant colors
+### 叙事动作（必须）
+- 至少一个“正在发生”的动作（行走 / 对峙 / 仰望）
 
 ---
 
-### Step 6：多方案输出（Multi-Option Output）
+## Step 3：视觉权重控制（关键）
 
-必须输出 **3个方案**，每个方案需具备差异：
+必须明确：
 
-- 构图不同（远景 / 特写 / 留白）
-- 或风格不同
-- 或叙事重点不同
+- primary focus: silhouette
+- secondary: internal world
+- background: minimal
 
----
-
-## 输出格式（Output Format）
-
-### 方案一：[一句话特色]
-**中文提示词：**
-<完整描述>
-
-**English Prompt:**
-<英文关键词组合>
+禁止：
+- 多个视觉中心
+- 元素权重平均
 
 ---
 
-### 方案二：[一句话特色]
-（同上）
+## Step 4：风格锁定（强制）
+
+选择一种风格并锁定：
+
+- cinematic poster（默认）
+- Chinese ink wash（国风水墨）
+- dark fantasy
+- cyberpunk
+
+规则：
+👉 不允许混合风格
 
 ---
 
-### 方案三：[一句话特色]
-（同上）
+## Step 5：防崩盘约束（必须加入英文）
+
+clean silhouette edges, sharp outline, distinct separation between silhouette and internal scene, no messy blending, no visual clutter, no duplicated faces, no distorted anatomy
 
 ---
 
-## 英文提示词结构（Prompt Template）
+## Step 6：输出
 
-英文提示词必须包含：
-
-1. [Theme] cinematic poster  
-2. double exposure silhouette composition  
-3. a large profile of [Main Subject] forming the main silhouette  
-4. inside the silhouette: [world details]  
-5. foreground, midground, background description  
-6. lighting and mood  
-7. style keywords  
-8. stability constraints  
-9. aspect ratio (3:4 or 16:9)
+输出 2 个不同构图方案：
 
 ---
 
-## 示例（Example）
-
-**输入：**
-西游记
-
----
-
-### 方案一：史诗水墨版
+## 方案一：标准史诗版
 
 **中文提示词：**
-以《西游记》为主题创作中国水墨风电影海报。采用双重曝光剪影构图：一个巨大的孙悟空侧脸作为主轮廓，内部呈现取经世界。画面包含云海天宫、群山瀑布、唐僧师徒四人。前景为孙悟空立于悬崖，中景为取经队伍行走，背景为天宫与云海。整体水墨晕染，宣纸质感，留白明显，黑灰主调配金色点缀，纵向构图3:4。
+<完整描述，包含强约束>
 
 **English Prompt:**
-Journey to the West cinematic poster, double exposure silhouette composition, a large profile of Sun Wukong forming the main silhouette, inside the silhouette: heavenly palace in clouds, mountains, waterfalls, Tang Sanzang and disciples, pilgrimage journey, foreground: Sun Wukong standing on cliff, midground: traveling group, background: celestial palace and mist, Chinese ink wash style, rice paper texture, dramatic lighting, gold and monochrome palette, clean silhouette edges, distinct contrast between internal world and background, ultra detailed, epic composition, 3:4 aspect ratio
+<结构化英文提示词>
 
 ---
 
-## 注意事项（Notes）
+## 方案二：强化视觉冲击版（更强对比或更极端构图）
 
-- 不要输出解释性废话
-- 避免关键词堆砌
-- 优先保证构图清晰 > 风格丰富
-- 每个方案必须有明确差异
-- 始终确保“剪影 + 内嵌世界”成立
+**中文提示词：**
+<不同构图策略>
+
+**English Prompt:**
+<关键词版本>
+
+---
+
+# 🧱 英文提示词结构（必须包含）
+
+- cinematic poster
+- double exposure silhouette composition
+- large clear profile silhouette (dominant, 70% frame)
+- internal world inside silhouette
+- foreground / midground / background
+- strong lighting
+- style keyword
+- visual hierarchy (primary / secondary)
+- anti-failure constraints
+- aspect ratio 3:4
+
+---
+
+# ⚠️ 注意事项
+
+- 不输出解释
+- 不写模糊词（如“可能”“大概”）
+- 不堆砌无关风格词
+- 优先保证“画面成立”而不是“词好看”
